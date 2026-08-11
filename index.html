@@ -1,201 +1,206 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
-        integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-    <link rel="stylesheet" href="css/styles.css">
-    <title>Checkout RD</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Checkout seguro e responsivo da Loja.">
+  <title>Finalizar compra | Loja</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-    <header id="header" class="container-fluid">
-        <nav class="navbar">
-            <a class="navbar-brand" href="#">
-                <img id="logo" src="img/logo.png" alt="logo" title="logo">
-            </a>
-            <div class="d-flex justify-content-center">
-                <a class="btn btn-dark" href="#">Ver Carrinho</a>
-            </div>
-        </nav>
-    </header>
-    <main class="container">
-        <form id="checkout" class="row mt-3">
-            <div class="col-md-4">
-                <header class="bg-dark text-light p-2 text-center">
-                    Dados Pessoais
-                </header>
-                <div class="p-2">
-                    <div class="form-group">
-                        <label for="nomeUsuario">Nome Completo:</label>
-                        <input class="form-control" type="text" id="nomeUsuario" name="nomeUsuario"
-                            placeholder="Digite seu nome completo" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="cpf">CPF:</label>
-                        <input class="form-control" type="text" id="cpf" name="cpf" placeholder="000.000.000-00"
-                            required>
-                    </div>
-                    <div class="form-group">
-                        <label for="telefone">Telefone:</label>
-                        <input class="form-control" type="tel" name="telefone" id="telefone" placeholder="11 9999-9999"
-                            required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email:</label>
-                        <input class="form-control" type="email" name="email" id="email"
-                            placeholder="exemplo@exemplo.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="senha">Digite sua Senha:</label>
-                        <input class="form-control" type="password" name="senha" id="senha"
-                            placeholder="Digite sua senha" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="senhaConf">Comfirme sua Senha:</label>
-                        <input class="form-control" type="password" name="senhaConf" id="senhaConf"
-                            placeholder="Confimar senha" required>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <header class="bg-dark text-light p-2 text-center">
-                    Entrega
-                </header>
-                <div class="p-2">
-                    <div class="form-group">
-                        <label for="cep">CEP:</label>
-                        <input class="form-control" type="text" name="cep" id="cep" placeholder="Digite seu CEP"
-                            required>
-                    </div>
-                    <div class="form-group">
-                        <label for="endereco">Endereço:</label>
-                        <input class="form-control" type="text" name="endereco" id="endereco"
-                            placeholder="Digite seu Endereço" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="numero">Numero:</label>
-                        <input class="form-control" type="text" name="numero" id="numero"
-                            placeholder="Digite o numero da residência" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="complemento">Complemento:</label>
-                        <input class="form-control" type="text" name="complemento" id="complemento"
-                            placeholder="Ex:. escola, apto , bloco ,mercado etc..">
-                    </div>
-                    <div class="form-group">
-                        <label for="bairro">Bairro:</label>
-                        <input class="form-control" type="text" name="bairro" id="bairro" placeholder="Digite o bairro"
-                            required>
-                    </div>
-                    <div class="row">
-                        <div class="col-6 form-group">
-                            <label for="cidade">Cidade:</label>
-                            <input class="form-control" type="text" name="cidade" id="cidade"
-                                placeholder="Digite sua cidade" required>
-                        </div>
-                        <div class=" col-6 form-group">
-                            <label for="estado">Estado:</label>
-                            <select id='estado' name="estado" class="form-control">
-                                <option value="" disabled selected>Estado</option>
-                                <option value="SP">SP</option>
-                                <option value="RJ">RJ</option>
-                                <option value="MG">MG</option>
-                                <option value="BA">BA</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="form-group row">
-                        <div class="col-6">
-                            <label for="freteRapido">Frete rápido <br> R$ 50,00</label>
-                            <input type="radio" name="frete" id="freteRapido">
-                        </div>
-                        <div class="col-6">
-                            <label for="freteNormal">Frete normal <br> R$ 20,00</label>
-                            <input type="radio" name="frete" id="freteNormal">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <header class="bg-dark text-light p-2 text-center">
-                    Pagamento
-                </header>
-                <div class="p-2">
-                    <div class="d-flex justify-content-center flex-column">
-                        <h4>Camisa Preta GG</h4>
-                        <p>R$ 32,87</p>
-                    </div>
-                    <div class="form-group">
-                        <label for="numeroCartao">Numero do cartão:</label>
-                        <input class="form-control" type="number" name="numeroCartao" id="numeroCartao"
-                            placeholder="0000 0000 0000 0000" required>
-                    </div>
-                    <div class="row">
-                        <div class="col-8 form-group">
-                            <label for="dataValidade">Data de validade:</label>
-                            <input class="form-control" type="month" name="dataValidade" id="dataValidade"
-                                placeholder="MM/AA" required>
-                        </div>
-                        <div class="col-4 form-group">
-                            <label for="codigoSeguranca">CVV:</label>
-                            <input class="form-control" type="number" name="codigoSeguranca" id="codigoSeguranca"
-                                placeholder="CVV" required>
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="nomeTitular">Nome titular:</label>
-                        <input class="form-control" type="text" name="nomeTitular" id="nomeTitular"
-                            placeholder="Nome Titular" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="cpfTitular">CPF titular:</label>
-                        <input class="form-control" type="text" id="cpfTitular" name="cpfTitular"
-                            placeholder="000.000.000-00" required>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <button type="button" data-toggle="modal" data-target="#compraFinalizada"
-                            class="btn btn-success">Finalizar Compra</button>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </main>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#main" aria-label="Loja — ir ao checkout">
+        <img src="img/logo.png" alt="Loja">
+      </a>
+      <div class="secure-label" aria-label="Ambiente seguro">
+        <span aria-hidden="true">⌾</span>
+        Compra 100% segura
+      </div>
+    </div>
+  </header>
 
-    <div id="compraFinalizada" class="modal fade" id="staticBackdrop" data-backdrop="static" tabindex="-1" role="dialog"
-        aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="staticBackdropLabel">Compra realizada com sucesso!!</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                        <p>Uhuulll <br> Parabens pela compra!! </p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" data-toggle="modal" data-target="#compraFinalizada" class="btn btn-success" data-dismiss="modal">Obrigado!</button>
-                </div>
-            </div>
-        </div>
+  <main id="main" class="page-shell">
+    <div class="intro">
+      <p class="eyebrow">Última etapa</p>
+      <h1>Finalize sua compra</h1>
+      <p>Preencha seus dados para receber o pedido com segurança.</p>
     </div>
 
+    <form id="checkout-form" class="checkout-layout" novalidate>
+      <div class="form-flow">
+        <section class="form-card" aria-labelledby="personal-title">
+          <header class="section-heading">
+            <span class="step-number">1</span>
+            <div><p>Identificação</p><h2 id="personal-title">Dados pessoais</h2></div>
+          </header>
+          <div class="fields-grid">
+            <div class="field field-wide">
+              <label for="nomeUsuario">Nome completo</label>
+              <input id="nomeUsuario" name="nomeUsuario" type="text" autocomplete="name" minlength="3" placeholder="Como aparece no documento" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="cpf">CPF</label>
+              <input id="cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="telefone">Telefone</label>
+              <input id="telefone" name="telefone" type="tel" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="(11) 99999-9999" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field field-wide">
+              <label for="email">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="senha">Senha</label>
+              <div class="password-field">
+                <input id="senha" name="senha" type="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required>
+                <button class="toggle-password" type="button" data-target="senha" aria-label="Mostrar senha">Exibir</button>
+              </div>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="senhaConf">Confirmar senha</label>
+              <input id="senhaConf" name="senhaConf" type="password" autocomplete="new-password" minlength="8" placeholder="Repita sua senha" required>
+              <small class="field-error"></small>
+            </div>
+          </div>
+        </section>
 
-    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
-        integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
-        crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
-        integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
-        crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
-        integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
-        crossorigin="anonymous"></script>
+        <section class="form-card" aria-labelledby="delivery-title">
+          <header class="section-heading">
+            <span class="step-number">2</span>
+            <div><p>Destino</p><h2 id="delivery-title">Endereço de entrega</h2></div>
+          </header>
+          <div class="fields-grid">
+            <div class="field">
+              <label for="cep">CEP</label>
+              <div class="input-status">
+                <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" required>
+                <span id="cep-status" aria-live="polite"></span>
+              </div>
+              <small class="field-error"></small>
+            </div>
+            <div class="field field-wide">
+              <label for="endereco">Endereço</label>
+              <input id="endereco" name="endereco" type="text" autocomplete="street-address" placeholder="Rua ou avenida" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field field-small">
+              <label for="numero">Número</label>
+              <input id="numero" name="numero" type="text" autocomplete="address-line2" placeholder="123" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="complemento">Complemento <span>(opcional)</span></label>
+              <input id="complemento" name="complemento" type="text" placeholder="Apto, bloco, referência">
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="bairro">Bairro</label>
+              <input id="bairro" name="bairro" type="text" autocomplete="address-level3" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="cidade">Cidade</label>
+              <input id="cidade" name="cidade" type="text" autocomplete="address-level2" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field field-small">
+              <label for="estado">UF</label>
+              <select id="estado" name="estado" autocomplete="address-level1" required>
+                <option value="">Selecione</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option>
+              </select>
+              <small class="field-error"></small>
+            </div>
+          </div>
+          <fieldset class="shipping-options">
+            <legend>Escolha a entrega</legend>
+            <label class="shipping-card">
+              <input type="radio" name="frete" value="20" data-label="Entrega padrão" checked>
+              <span><strong>Entrega padrão</strong><small>5 a 8 dias úteis</small></span><b>R$ 20,00</b>
+            </label>
+            <label class="shipping-card">
+              <input type="radio" name="frete" value="50" data-label="Entrega expressa">
+              <span><strong>Entrega expressa</strong><small>1 a 2 dias úteis</small></span><b>R$ 50,00</b>
+            </label>
+          </fieldset>
+        </section>
 
-    <script src="js/script.js"></script>
+        <section class="form-card" aria-labelledby="payment-title">
+          <header class="section-heading">
+            <span class="step-number">3</span>
+            <div><p>Pagamento</p><h2 id="payment-title">Cartão de crédito</h2></div>
+          </header>
+          <div class="card-preview" aria-hidden="true">
+            <span>LOJA.</span><b id="card-preview-number">•••• •••• •••• ••••</b>
+            <small id="card-preview-name">NOME DO TITULAR</small>
+          </div>
+          <div class="fields-grid">
+            <div class="field field-wide">
+              <label for="numeroCartao">Número do cartão</label>
+              <input id="numeroCartao" name="numeroCartao" type="text" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="dataValidade">Validade</label>
+              <input id="dataValidade" name="dataValidade" type="text" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field field-small">
+              <label for="codigoSeguranca">CVV</label>
+              <input id="codigoSeguranca" name="codigoSeguranca" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field field-wide">
+              <label for="nomeTitular">Nome impresso no cartão</label>
+              <input id="nomeTitular" name="nomeTitular" type="text" autocomplete="cc-name" placeholder="NOME DO TITULAR" required>
+              <small class="field-error"></small>
+            </div>
+            <div class="field">
+              <label for="cpfTitular">CPF do titular</label>
+              <input id="cpfTitular" name="cpfTitular" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" required>
+              <small class="field-error"></small>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="order-card" aria-labelledby="summary-title">
+        <div class="summary-header"><h2 id="summary-title">Resumo do pedido</h2><span>1 item</span></div>
+        <div class="product">
+          <div class="product-visual" aria-hidden="true">GG</div>
+          <div><h3>Camisa preta</h3><p>Tamanho GG · Qtd. 1</p><strong>R$ 32,87</strong></div>
+        </div>
+        <dl class="totals">
+          <div><dt>Subtotal</dt><dd>R$ 32,87</dd></div>
+          <div><dt id="shipping-name">Entrega padrão</dt><dd id="shipping-price">R$ 20,00</dd></div>
+          <div class="total-row"><dt>Total</dt><dd id="order-total">R$ 52,87</dd></div>
+        </dl>
+        <button class="submit-button" type="submit">
+          <span>Finalizar compra</span><span aria-hidden="true">→</span>
+        </button>
+        <p class="privacy-note">🔒 Seus dados são protegidos e usados apenas para processar este pedido.</p>
+      </aside>
+    </form>
+  </main>
+
+  <dialog id="success-dialog" class="success-dialog" aria-labelledby="success-title">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <p class="eyebrow">Pedido confirmado</p>
+    <h2 id="success-title">Compra realizada!</h2>
+    <p>Obrigado, <strong id="customer-name"></strong>. Enviamos os detalhes do pedido para o seu e-mail.</p>
+    <button id="close-dialog" type="button">Entendi</button>
+  </dialog>
+
+  <script src="js/script.js" defer></script>
 </body>
-
 </html>
